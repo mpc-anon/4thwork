@@ -1,0 +1,110 @@
+[
+  {
+    "backend": "rr22-softspoken",
+    "parties": 3,
+    "exponent": 8,
+    "query": "intersection",
+    "threads": 1,
+    "verified": true,
+    "matches": 32,
+    "phases": {
+      "offline": {
+        "wall_seconds": 0.000792711,
+        "cpu_seconds": 0.000393,
+        "tx_bytes": 6944
+      },
+      "okvs_aggregation": {
+        "wall_seconds": 4.1465e-05,
+        "cpu_seconds": 4.2e-05,
+        "tx_bytes": 0
+      },
+      "label_membership": {
+        "wall_seconds": 0.01016514,
+        "cpu_seconds": 0.006632,
+        "tx_bytes": 340162
+      },
+      "last_party_test": {
+        "wall_seconds": 0.007453519,
+        "cpu_seconds": 0.004336,
+        "tx_bytes": 340162
+      },
+      "reconstruction": {
+        "wall_seconds": 0.000312104,
+        "cpu_seconds": 0.000195,
+        "tx_bytes": 11456
+      }
+    }
+  },
+  {
+    "backend": "rr22-softspoken",
+    "parties": 3,
+    "exponent": 8,
+    "query": "difference",
+    "threads": 1,
+    "verified": true,
+    "matches": 32,
+    "phases": {
+      "offline": {
+        "wall_seconds": 0.000330537,
+        "cpu_seconds": 0.000229,
+        "tx_bytes": 6944
+      },
+      "okvs_aggregation": {
+        "wall_seconds": 7.6649e-05,
+        "cpu_seconds": 7.7e-05,
+        "tx_bytes": 0
+      },
+      "label_membership": {
+        "wall_seconds": 0.010285261,
+        "cpu_seconds": 0.009884,
+        "tx_bytes": 340162
+      },
+      "last_party_test": {
+        "wall_seconds": 0.027584067,
+        "cpu_seconds": 0.027653,
+        "tx_bytes": 421097
+      },
+      "reconstruction": {
+        "wall_seconds": 0.00046626,
+        "cpu_seconds": 0.0002,
+        "tx_bytes": 11456
+      }
+    }
+  },
+  {
+    "backend": "rr22-softspoken",
+    "parties": 10,
+    "exponent": 8,
+    "query": "difference",
+    "threads": 1,
+    "verified": true,
+    "matches": 32,
+    "phases": {
+      "offline": {
+        "wall_seconds": 0.002344977,
+        "cpu_seconds": 0.001599,
+        "tx_bytes": 7280
+      },
+      "okvs_aggregation": {
+        "wall_seconds": 0.002012326,
+        "cpu_seconds": 0.001387,
+        "tx_bytes": 48608
+      },
+      "label_membership": {
+        "wall_seconds": 0.010416676,
+        "cpu_seconds": 0.008196,
+        "tx_bytes": 340162
+      },
+      "last_party_test": {
+        "wall_seconds": 0.0328898,
+        "cpu_seconds": 0.032877,
+        "tx_bytes": 421097
+      },
+      "reconstruction": {
+        "wall_seconds": 0.000563799,
+        "cpu_seconds": 0.00033,
+        "tx_bytes": 11456
+      }
+    }
+  }
+]

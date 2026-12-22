@@ -1,0 +1,28 @@
+{
+  "platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_visible": 16,
+  "backend": "/usr/local/bin/align-native",
+  "image_id": "sha256:d2091f62df2aaf36a3e015818974123d9f2a4e2bdf412f9cde4e36e8dfd0b66f",
+  "jobs": 2,
+  "threads": 1,
+  "case_count": 30,
+  "parties": [
+    3,
+    5,
+    10
+  ],
+  "exponents": [
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "queries": [
+    "intersection",
+    "difference"
+  ],
+  "repeats": 1,
+  "transport": "coproto-in-process"
+}

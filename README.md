@@ -7,6 +7,12 @@ Given input sets `X1, ..., Xm`, with `m >= 3`, party `P1` reconstructs one of:
 - **Asymmetric difference:** the intersection of `X1, ..., X(m-1)` with
   the elements in `Xm` removed.
 
+## Docker reproduction and large-set experiments
+
+See [Docker reproduction](REPRODUCE.md) for build commands, the native
+smoke tests, and a detached 30-case benchmark matrix covering 3, 5, and
+10 parties with 2^16 through 2^20 identifiers per party.
+
 ## Quick start
 
 Use Python 3.10 or later.
