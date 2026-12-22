@@ -1,0 +1,6 @@
+#10 62.03 [ 83%] Linking CXX static library libvolePSI.a
+#10 62.09 [ 83%] Built target volePSI
+#10 82.62 [100%] Linking CXX executable align-native
+#10 82.81 [100%] Built target align-native
+#12 naming to docker.io/library/4thwork-experiment:latest 0.0s done
+#12 unpacking to docker.io/library/4thwork-experiment:latest

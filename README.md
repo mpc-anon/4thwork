@@ -1,80 +1,147 @@
 # Multi-party sample alignment
 
-Research implementation of the two queries in the alignment manuscript.
-Given input sets `X1, ..., Xm`, with `m >= 3`, party `P1` reconstructs one of:
+Run two sample-alignment queries with a designated receiver, `P1`.
+For private input sets `X1, ..., Xm` with `m >= 3`, let `A` be the
+intersection of the first `m - 1` sets. The **intersection** query returns
+`A ∩ Xm`. The **asymmetric difference** query returns `A ∖ Xm`.
+The [receiver leakage policy](#receiver-leakage-policy) covers both
+queries.
 
-- **Intersection:** the intersection of all input sets.
-- **Asymmetric difference:** the intersection of `X1, ..., X(m-1)` with
-  the elements in `Xm` removed.
+The repository contains a Python reference implementation for inspecting
+the protocol, a C++ benchmark using RR22 and libOTe, and the measurements
+from a Docker run that verified all 30 large-set cases.
 
-## Docker reproduction and large-set experiments
+## Visual overview
 
-See [Docker reproduction](REPRODUCE.md) for build commands, the native
-smoke tests, and a detached 30-case benchmark matrix covering 3, 5, and
-10 parties with 2^16 through 2^20 identifiers per party.
-
-## Quick start
-
-Use Python 3.10 or later.
-
-```sh
-python -m pip install -r requirements.txt
-python -m align --input examples/three-parties.json --query intersection
-python -m align --input examples/three-parties.json --query difference
-python -m unittest discover -s tests -v
+```mermaid
+mindmap
+  root((Sample alignment))
+    Understand the protocol
+      Intersection
+      Asymmetric difference
+      Permitted receiver leakage
+    Verify a small run
+      Python reference
+      Three-party example
+      Native smoke checks
+    Reproduce with Docker
+      Inspect engine and CPU
+      Build the experiment image
+      Start the matrix in the background
+    Read the measurements
+      3, 5, and 10 parties
+      65536 to 1048576 identifiers per party
+      Wall time, CPU time, and bytes sent
+      Compare phases and validate outputs
 ```
 
-The example returns `["bao"]` for intersection and `["alice"]` for
-asymmetric difference. The input file is a JSON array with one array of
-strings per party. Input order from the first party is preserved and
-duplicate records within a party are treated as one record. Each local
-party receives its own input and communicates through private socket
-pairs. The CLI reports offline and online bytes sent across those links,
-including the frame headers. These counts describe this reference
-implementation. They are not performance results.
+## Start here
 
-## Protocol and code
-
-| File | Responsibility |
+| To do this | Start here |
 |---|---|
-| `align/protocol.py` | Offline label encoding, seed distribution, online re-encoding, predicate tests, and result reconstruction |
-| `align/okvs.py` | Dense linear OKVS over binary coefficients, with 128-bit values |
-| `align/primitives.py` | Cuckoo-batched DH-OPPRF, GMW secret-shared equality, batch ssPMT, and DH-based ROT |
-| `align/channel.py` | Framed messages and byte accounting |
-| `tests/test_protocol.py` | Primitive checks and both queries against a cleartext oracle |
+| Configure Docker and build the same native backend | [Docker setup, targets, and dependency pins](REPRODUCE.md#1-prepare-the-host) |
+| Understand the inputs and outputs from a concrete example | [Three-party walkthrough](#quickstart-three-parties) |
+| Run the full benchmark in the background | [Benchmark launch commands](REPRODUCE.md#4-launch-the-matrix-in-the-background) |
+| Inspect the measured values and reproduce their units | [Dataset, metric definitions, and measured matrix](bench/baseline/README.md) |
+| Review the code and leakage model | [Implementation map](#implementation-map) and [receiver leakage policy](#receiver-leakage-policy) |
 
-For bOPPRF, the receiver packs distinct queries into a padded stashless
-cuckoo table. The sender programs each key in up to three slots. A blinded
-DH evaluation gives the receiver a per-slot lookup key. The sender
-encodes the programmed values in an OKVS with pseudorandom pads. Decoding
-an unprogrammed key has no explicit match flag. Batch ssPMT combines this
-bOPPRF with GMW secret-shared equality. The difference branch uses the
-resulting shares as the two selectors for its ROT-based zero-sharing
-step. The field has characteristic two, so addition and subtraction
-both use XOR.
+## Quickstart: three parties
 
-This version is intended for small synthetic inputs on one machine.
-The sender programs at most three entries per key per invocation, but
-the dense OKVS solver and public-key base OT are reference
-implementations. Their runtimes should not be equated with those
-of the VOLE/OKVS and SoftSpokenOT implementations in Dong et al.
-The next performance integration points are RR22 Baxos/Paxos
-for linear XOR-compatible encodings, VOLE-backed bOPPRF, and
-SoftSpokenOT from libOTe. Socket pairs are local transport for this
-prototype.
+Build from the repository root. Docker commands below also work in
+Windows PowerShell when Docker Desktop is using Linux containers.
+The [reproduction guide](REPRODUCE.md) covers the host checks, image
+configuration, output mounts, and background execution.
 
-## Privacy scope
+```sh
+docker version
+docker build --platform linux/amd64 --target reference -t 4thwork-reference .
+docker run --rm 4thwork-reference -m unittest discover -s tests -v
+docker run --rm 4thwork-reference -m align --input examples/three-parties.json --query intersection
+docker run --rm 4thwork-reference -m align --input examples/three-parties.json --query difference
+```
 
-The code follows the manuscript's separate-share reconstruction.
-Because `P1` receives separate vectors from `P2` and `Pm`, its view
-allows it to test the two component predicates individually. This
-prototype therefore does not realize the manuscript's output-only ideal
-functionality. Use synthetic inputs. The DH backend is a semi-honest
-reference construction and has not received a cryptographic audit.
+The example file has a JSON array of identifier strings for each party.
+It returns `["bao"]` for intersection and `["alice"]` for asymmetric
+difference. Duplicate strings within a party are treated as one record.
+The output keeps the order from `P1`. The reference test suite includes
+3-, 5-, and 10-party cases and compares both queries against a cleartext
+oracle. [Example input](examples/three-parties.json) · [Tests](tests/test_protocol.py)
+
+## Native build and checks
+
+```sh
+docker build --platform linux/amd64 --target experiment -t 4thwork-experiment .
+docker run --rm 4thwork-experiment align-native 3 8 intersection 1
+docker run --rm 4thwork-experiment align-native 3 8 difference 1
+docker run --rm 4thwork-experiment align-native 10 8 difference 1
+```
+
+The positional arguments are `parties exponent query threads`. An
+exponent of `8` means 256 identifiers **per party**. Each command should
+report `verified: true` and 32 matches. The two panels below are
+rendered from the saved Docker build log and the recorded smoke JSON.
+[Build log excerpt](bench/baseline/build-excerpt.txt) · [Smoke records](bench/baseline/smoke.json)
+
+![Actual Docker build log excerpt showing align-native built and the experiment image packaged](docs/images/docker-build.png)
+
+![Three recorded native smoke checks, each showing verified true and 32 matches](docs/images/native-smoke.png)
+
+On Windows, `run-docker-experiment.cmd` performs the native build,
+these three checks, and the detached matrix launch. The batch only
+starts if the checks pass. The manual commands and container resource
+notes are in the [reproduction guide](REPRODUCE.md#4-launch-the-matrix-in-the-background).
+
+## Measured batch
+
+The published batch ran **30 cases**, with 3, 5, and 10 parties,
+five input sizes per party (`2^16` through `2^20`), and two queries.
+Each case ran once. Two cases ran concurrently, with one requested
+native worker per primitive invocation. Every result matched the
+synthetic oracle. [Run manifest](bench/baseline/manifest.json) · [Validation record](bench/baseline/validation.json)
+
+| Largest case | Wall time | Process CPU | Bytes sent |
+|---|---:|---:|---:|
+| 10 parties, `2^20` each, intersection | 5.83 s | 5.81 CPU-s | 424,382,484 |
+| 10 parties, `2^20` each, asymmetric difference | 32.85 s | 33.06 CPU-s | 450,445,444 |
+
+The transport is local coproto. Wall times reflect the concurrent run,
+and byte counts are the sum of endpoint sends. The dataset page lists
+all parameter combinations and explains the five measured phases.
+[Measured matrix and data dictionary](bench/baseline/README.md) · [CSV](bench/baseline/metrics.csv)
+
+![Recorded matrix validation summary showing 30 verified cases and measured totals for the largest two cases](docs/images/batch-results.png)
+
+## Implementation map
+
+| Path | What it contains |
+|---|---|
+| [Python driver](align/protocol.py) | Label preparation, correlated OKVS exchange, predicate tests, and receiver reconstruction |
+| [Python primitives](align/primitives.py) | DH-based batch OPPRF, GMW secret-shared equality, batch ssPMT, and DH-based ROT |
+| [Python OKVS and channel](align/) | Dense linear OKVS, framed socket-pair transport, and byte accounting for the reference run |
+| [Native benchmark](native/align_bench.cpp) | RR22 Baxos, VOLE-OPPRF, secret-shared membership via RR22 circuit PSI, SoftSpoken random OT, and per-phase measurements |
+| [Build adapter](native/prepare.py) | Archive integrity checks and API compatibility changes for the pinned volePSI/libOTe pair |
+| [Batch runner](bench/run.py) | Case scheduling, per-case verification, error logs, and JSON/CSV output |
+| [Dockerfile](Dockerfile) | Separate `reference` and `experiment` build targets |
+
+## Receiver leakage policy
+
+For each candidate `x` in `X1`, the protocol permits `P1` to learn both
+component bits:
+
+- `A(x)`, whether `x` belongs to every one of the first `m - 1` sets.
+- `B(x)`, whether `x` belongs to `Xm`. The difference branch evaluates
+  absence, from which `P1` can infer the membership bit.
+
+The allowed receiver leakage includes these bits for every candidate,
+including candidates excluded from the returned result. Separate-share
+reconstruction lets `P1` check the two components individually, subject
+to the protocol's statistical error. The repository uses this permitted
+leakage model. A proof for the complete views of corrupt coalitions under
+that model remains separate from the correctness and performance checks.
 
 ## References
 
-- [PUPSI artifact layout](https://github.com/mpc-anon/PUPSI)
+- [PUPSI artifact and documentation layout](https://github.com/mpc-anon/PUPSI)
 - [Dong et al., Multi-Party Private Set Operations from Predicative Zero-Sharing, CCS 2025](https://eprint.iacr.org/2025/640)
 - [Chou and Orlandi, The Simplest Protocol for Oblivious Transfer](https://eprint.iacr.org/2015/267)
 - [Raghuraman and Rindal, Blazing Fast PSI from Improved OKVS and Subfield VOLE](https://eprint.iacr.org/2022/320)
