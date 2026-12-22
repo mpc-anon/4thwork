@@ -1,0 +1,26 @@
+{
+  "lan": {
+    "smoke": {
+      "expected": 4,
+      "verified": 4,
+      "failures": {}
+    },
+    "matrix": {
+      "expected": 30,
+      "verified": 30,
+      "failures": {}
+    }
+  },
+  "wan": {
+    "smoke": {
+      "expected": 4,
+      "verified": 4,
+      "failures": {}
+    },
+    "matrix": {
+      "expected": 30,
+      "verified": 30,
+      "failures": {}
+    }
+  }
+}

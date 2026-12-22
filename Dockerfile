@@ -13,11 +13,12 @@ ENTRYPOINT ["python"]
 FROM ${FASTUPSI_IMAGE} AS native-build
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
-COPY native ./native
+COPY native/prepare.py ./native/prepare.py
 RUN mkdir -p /opt/align-rr22 && python3 native/prepare.py /opt/align-rr22
 RUN cmake -S /home/fastupsi/libOTe -B /home/fastupsi/libOTe/out/build/linux \
       -DENABLE_CIRCUITS=ON -DENABLE_IKNP=ON -DENABLE_SOFTSPOKEN_OT=ON \
  && cmake --build /home/fastupsi/libOTe/out/build/linux --target libOTe -j 4
+COPY native/align_bench.cpp ./native/align_bench.cpp
 RUN cmake -S /opt/align-rr22/source -B /opt/align-rr22/build \
       -DCMAKE_BUILD_TYPE=Release -DFETCH_AUTO=OFF \
       -DlibOTe_DIR=/home/fastupsi/libOTe/out/build/linux \

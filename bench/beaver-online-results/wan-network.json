@@ -1,0 +1,82 @@
+{
+  "profile": "wan",
+  "interface": "lo",
+  "qdisc": "netem",
+  "shaping_scope": "online_only",
+  "configured_one_way_delay_us": 40000,
+  "nominal_rtt_ms": 80.0,
+  "configured_shared_rate_mbit_s": 200,
+  "queue_limit_packets": 50000,
+  "ping_rtt_ms": {
+    "min": 80.26,
+    "mean": 80.33,
+    "max": 80.526
+  },
+  "tcp_calibration": {
+    "bytes": 8388608,
+    "seconds": 0.9092326289974153,
+    "goodput_mbit_s": 73.80824429277138
+  },
+  "qdisc_before": [
+    {
+      "kind": "netem",
+      "handle": "808f:",
+      "root": true,
+      "refcnt": 2,
+      "options": {
+        "limit": 50000,
+        "delay": {
+          "delay": 0.04,
+          "jitter": 0,
+          "correlation": 0
+        },
+        "rate": {
+          "rate": 25000000,
+          "packetoverhead": 0,
+          "cellsize": 0,
+          "celloverhead": 0
+        },
+        "ecn": false,
+        "gap": 0
+      },
+      "bytes": 516481422,
+      "packets": 16667,
+      "drops": 0,
+      "overlimits": 0,
+      "requeues": 0,
+      "backlog": 132,
+      "qlen": 2
+    }
+  ],
+  "qdisc_after": [
+    {
+      "kind": "netem",
+      "handle": "80ad:",
+      "root": true,
+      "refcnt": 2,
+      "options": {
+        "limit": 50000,
+        "delay": {
+          "delay": 0.04,
+          "jitter": 0,
+          "correlation": 0
+        },
+        "rate": {
+          "rate": 25000000,
+          "packetoverhead": 0,
+          "cellsize": 0,
+          "celloverhead": 0
+        },
+        "ecn": false,
+        "gap": 0
+      },
+      "bytes": 507880268,
+      "packets": 17310,
+      "drops": 0,
+      "overlimits": 0,
+      "requeues": 0,
+      "backlog": 0,
+      "qlen": 0
+    }
+  ]
+}

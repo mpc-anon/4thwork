@@ -193,3 +193,148 @@ last-party test, and reconstruction with correctness checking. TCP
 connection setup is recorded separately in each case JSON. Transmitted
 bytes sum the coproto send counters across the endpoints. TCP/IP headers
 and retransmissions are outside this accounting.
+
+## 7. Run the one-process-per-party experiment
+
+This variant runs each party in a separate native process. Each process
+generates only its own synthetic input and exchanges protocol messages
+over TCP. Helpers compute and send their encodings concurrently. The
+last-party test runs independently of the aggregation and label test.
+The experiment simulates separate endpoints with one physical host
+and the shared loopback queue described in step 6.
+
+On Windows, start the experiment from Command Prompt.
+
+```cmd
+run-docker-network.cmd distributed
+```
+
+The script validates small cases under both profiles and starts a
+detached container. It runs LAN and WAN in sequence, with one case
+in flight at a time. For a manual launch after building the `network`
+target, use the container options in step 6 and add `--distributed`
+to `python3 -m bench.network`. Use the flag for both smoke and full runs.
+The full `summary.json` should show 30 verified configurations per profile.
+
+- `party-metrics.csv` reports each party's wall time from synchronized
+  phase start, process CPU time, and bytes sent and received. Wall time
+  includes communication and dependency waits. CPU time includes all
+  threads in that process.
+- `case-metrics.csv` reports P1's completion time, the latest party
+  completion time, aggregate process CPU time, and bytes transmitted
+  over all links. A directional byte count is attributed to its sender
+  and identifies the counterpart's received bytes. The total sums sends once.
+- Input generation, public OKVS parameter setup, and TCP establishment
+  precede offline timing. The correctness oracle runs after P1's online
+  timer stops. Phase times exclude the harness synchronization barriers.
+
+For comparison with other protocols, use P1's online completion time
+as the output latency. The completion time of the slowest party is the
+maximum, over all parties, of elapsed time from the common phase start.
+To report an offline-plus-online cost, add the latest offline completion
+and P1's online completion. For all-party completion, add the latest
+offline completion and the latest online completion instead. These are
+sums of the two timed phases and exclude the barrier between them.
+TCP establishment is reported separately in each case JSON. CPU time
+for the whole system is the sum of party CPU times. Total communication
+in either phase is the sum of party sends. Received bytes are the
+corresponding sends attributed to their destinations and must not be
+added again. TCP/IP headers and retransmissions are outside these counts.
+Use seconds and decimal MB for published tables.
+
+### Local worker-count screening
+
+After other benchmarks finish, run `run-docker-network.cmd tune` on
+Windows. This tests both queries at ten parties and `2^20` identifiers
+per party with one, two, and four workers requested for predicate work.
+Each process uses one worker for the OKVS aggregation code in every trial.
+Each trial still uses a separate process per party. Output includes
+CPU affinity and cgroup resource limits, the time at which P2 finishes
+aggregation, and the times at which P1 receives the last share needed
+for each predicate. Each worker setting is a screening observation.
+Repeat the selected settings before using the results as final comparisons.
+
+### Profile the asymmetric difference test
+
+Run `run-docker-network.cmd profile` to profile the difference test
+with 3 and 10 parties and `2^16` and `2^20` identifiers per party.
+Each LAN and WAN case uses one worker per primitive and retains the
+ordinary correctness check. `match-breakdown.csv` reports endpoint
+wall time and send-counter deltas for hash and input preparation,
+OPPRF, secret-shared equality in circuit PSI, and random OT with share
+construction. Hash preparation includes seed exchange. The equality
+phase includes its circuit setup and extraction of the Boolean shares.
+These stage wall times include waits and can overlap between endpoints.
+Use the per-party CPU fields for CPU accounting and the case-level
+send totals for end-to-end communication.
+
+### Test output-only reconstruction with offline Beaver triples
+
+Run `run-docker-network.cmd beaver` for the initial validation batch.
+The script checks the native implementation at small sizes, then runs
+both queries in LAN and WAN with 3, 5, and 10 parties and `2^10` and
+`2^12` identifiers per party. The three reconstruction parties generate
+triples over GF(2^128) using pairwise SoftSpoken ROT in the timed offline
+phase. One triple is consumed per candidate. Online private gathering
+uses an OT-based switching network to align the independently placed
+OPPRF and membership-test shares. Raw sender masks and private slot maps
+stay with their holders. Only the blinded combined value is opened to P1.
+
+After checking the pilot output and resource usage, `beaver-full` runs
+the corresponding `2^16` through `2^20` matrix. Each profile has its own
+case-level and party-level CSV, calibration, manifest, and native logs.
+The current bit-decomposition triple backend transmits one field-element
+correction per choice per directed pair, and its offline traffic must be
+included in any comparison. The security model assumes authenticated
+private party-to-party channels. The isolated Docker loopback connections
+serve as the local benchmark transport.
+
+`run-docker-network.cmd beaver-online` runs the full matrix with
+LAN/WAN shaping applied only to the online phase. Each case generates
+all its own triples over unshaped loopback TCP. The harness enables
+the calibrated profile at the offline-to-online barrier and starts
+the online clocks afterward. The offline metrics include process CPU
+time per party, its maximum and sum across parties, and actual sent
+bytes. The unshaped offline wall time is retained as a host metric.
+The online output wall time includes network delay and communication
+waits. An offline CPU time and an online wall time have different
+units of accounting and should not be added as protocol latency.
+
+`run-docker-network.cmd beaver-prepared` checks the implementation
+that computes the gather correlations before the timed online phase.
+The receiver determines the layouts from its local candidates and
+its seeds. The parties privately align random vectors during setup.
+The bOPPRF branches program already-aligned masks. In the difference
+branch, the last party sends one vector of ROT blocks masked by an
+independent preprocessed vector. No input bucket contents are sent.
+If the validation succeeds, `beaver-prepared-full` applies the same
+path to the full input matrix with online-only LAN and WAN shaping.
+For the paper's online comparison, follow the Dong et al. MPSO
+benchmark and report P1's online traffic in both directions in MiB
+(one MiB is 2^20 bytes). Sum P1's online send bytes and the online bytes
+sent to P1 by its peers. The system-wide sent-byte total remains a
+separate CSV field. Report online process CPU time and P1's online
+output latency separately.
+
+For an equivalent sequential Linux batch, build the `network` target
+from step 6 and run the following commands from the repository root:
+
+```bash
+mkdir -p results/beaver-online
+dest="$(pwd)/results/beaver-online"
+image=$(docker image inspect 4thwork-network --format '{{.Id}}')
+docker run --rm --network none --cap-add NET_ADMIN \
+  --mount "type=bind,source=$dest,target=/results" \
+  -e ALIGN_ISOLATED_NETWORK=1 -e "ALIGN_IMAGE_ID=$image" "$image" sh -c '
+    for p in lan wan; do
+      python3 -m bench.network "$p" --distributed --beaver --online-only --prepared-gather --smoke --output "/results/$p-smoke" || exit 1
+    done
+    for p in lan wan; do
+      python3 -m bench.network "$p" --distributed --beaver --online-only --prepared-gather --full-scale --output "/results/$p" || exit 1
+    done'
+python3 bench/export_beaver_online.py "$dest" "$dest/verified"
+```
+
+The exporter validates both matrices and the per-party send/receive
+ledger before writing `online-costs.csv` and `online-per-party.csv`.
+Use a fresh results directory for each run.

@@ -97,6 +97,33 @@ replacement = """
         }
 """
 gmw.write_text(text[:first] + replacement + text[last:])
+
+# Mark the two internal stage boundaries without changing the messages or
+# inserting extra network synchronization into circuit PSI.
+header = source / "volePSI/RsCpsi.h"
+text = header.read_text()
+header.write_text(text.replace('#include "volePSI/Defines.h"',
+                               '#include <functional>\n#include "volePSI/Defines.h"', 1)
+                  .replace("            PRNG mPrng;",
+                           "            PRNG mPrng;\n            std::function<void(unsigned)> mPhaseMarker;\n"
+                           "            const block* mPreparedCuckooSeed = nullptr;", 1))
+cpsi = source / "volePSI/RsCpsi.cpp"
+text = cpsi.read_text()
+markers = {
+    "        co_await (opprf->send": "        if (mPhaseMarker) mPhaseMarker(1);\n",
+    "        co_await (opprf->receive": "        if (mPhaseMarker) mPhaseMarker(1);\n",
+    "        if (mTimer)\n            cmp->setTimer(": "        if (mPhaseMarker) mPhaseMarker(2);\n",
+}
+for anchor, marker in markers.items():
+    if text.count(anchor) != (2 if "cmp->" in anchor else 1):
+        raise RuntimeError(f"Unexpected circuit-PSI instrumentation point: {anchor}")
+    text = text.replace(anchor, marker + anchor)
+cuckoo_seed = "cuckooSeed = mPrng.get();"
+if text.count(cuckoo_seed) != 1:
+    raise RuntimeError("Unexpected circuit-PSI cuckoo seed initialization")
+text = text.replace(cuckoo_seed, "cuckooSeed = mPreparedCuckooSeed ? *mPreparedCuckooSeed : mPrng.get();")
+cpsi.write_text(text)
+
 with (source / "CMakeLists.txt").open("a") as file:
     file.write(
         "\nadd_executable(align-native /app/native/align_bench.cpp)\n"

@@ -7,10 +7,10 @@ intersection of the first `m - 1` sets. The **intersection** query returns
 The [receiver leakage policy](#receiver-leakage-policy) covers both
 queries.
 
-The repository contains a Python reference implementation for inspecting
-the protocol, a C++ benchmark using RR22 and libOTe, and the measurements
-from Docker runs that verified 30 in-process cases and 60 TCP cases
-under simulated LAN and WAN conditions.
+The repository contains a Python reference for the earlier protocol,
+a C++ benchmark using RR22 and libOTe, and verified Docker measurements
+for both the earlier separate-opening path and the current blinded
+reconstruction path.
 
 ## Visual overview
 
@@ -115,6 +115,28 @@ all parameter combinations and explains the five measured phases.
 
 ## Simulated LAN and WAN
 
+### Blinded reconstruction with preprocessed gathering
+
+Run `run-docker-network.cmd beaver-prepared-full` to reproduce the
+current online evaluation. It runs each party in its own process.
+Helpers act concurrently, and the last-party predicate test overlaps
+the aggregation and label branch. The three reconstruction parties
+prepare Beaver triples and align the two slot layouts before the
+online timer starts. The receiver opens the final blinded value for
+each candidate. All 60 cases passed the per-candidate correctness check.
+
+| Query, 10 parties, 2^20 items each | LAN output | WAN output | P1 online communication |
+|---|---:|---:|---:|
+| Intersection | 5.24 s | 23.08 s | 284.81 MiB |
+| Asymmetric difference | 32.65 s | 49.06 s | 330.73 MiB |
+
+Communication follows Dong et al.'s benchmark convention and counts
+P1's online sends plus receives, in MiB. The CSV also reports aggregate
+online CPU time and the system-wide sum of sends.
+[Data and definitions](bench/beaver-online-results/README.md) · [Reproduction steps](REPRODUCE.md#test-output-only-reconstruction-with-offline-beaver-triples)
+
+### Earlier separate-opening benchmark
+
 The TCP runs verified the full 30-case matrix under each network profile.
 LAN and WAN shared one Docker Desktop host and used separate network
 namespaces, with one case running at a time per profile. Mean measured
@@ -142,19 +164,21 @@ RTT was 0.529 ms on LAN and 80.246 ms on WAN.
 
 ## Receiver leakage policy
 
-For each candidate `x` in `X1`, the protocol permits `P1` to learn both
-component bits:
+The `beaver-prepared-full` experiment targets disclosure of the final
+set to P1 under static semi-honest corruption. Its model assumes private
+authenticated links, fresh correlations, and an admissible coalition
+that excludes joint corruption of P1 and P2. The blinded reconstruction
+opens one combined value. The end-to-end analysis also depends on the
+randomized OKVS encoding and private primitive assumptions. Benchmark
+checks establish output correctness on the measured inputs.
+
+The earlier separate-opening baseline gives `P1` both component bits
+for each candidate `x` in `X1`:
 
 - `A(x)`, whether `x` belongs to every one of the first `m - 1` sets.
 - `B(x)`, whether `x` belongs to `Xm`. The difference branch evaluates
   absence, from which `P1` can infer the membership bit.
 
-The allowed receiver leakage includes these bits for every candidate,
-including candidates excluded from the returned result. Separate-share
-reconstruction lets `P1` check the two components individually, subject
-to the protocol's statistical error. The repository uses this permitted
-leakage model. A proof for the complete views of corrupt coalitions under
-that model remains separate from the correctness and performance checks.
 
 ## References
 
