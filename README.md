@@ -141,7 +141,6 @@ that model remains separate from the correctness and performance checks.
 
 ## References
 
-- [PUPSI artifact and documentation layout](https://github.com/mpc-anon/PUPSI)
 - [Dong et al., Multi-Party Private Set Operations from Predicative Zero-Sharing, CCS 2025](https://eprint.iacr.org/2025/640)
 - [Chou and Orlandi, The Simplest Protocol for Oblivious Transfer](https://eprint.iacr.org/2015/267)
 - [Raghuraman and Rindal, Blazing Fast PSI from Improved OKVS and Subfield VOLE](https://eprint.iacr.org/2022/320)
