@@ -1,0 +1,1537 @@
+{
+  "expected": 30,
+  "verified": 30,
+  "failures": {},
+  "results": {
+    "m03-p16-difference-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 3,
+      "exponent": 16,
+      "query": "difference",
+      "threads": 1,
+      "verified": true,
+      "matches": 8192,
+      "transport": "tcp-loopback",
+      "connection_count": 2,
+      "connection_wall_seconds": 0.001676338,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.020662381,
+          "cpu_seconds": 0.008765,
+          "tx_bytes": 1408544
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.008444252,
+          "cpu_seconds": 0.008503,
+          "tx_bytes": 0
+        },
+        "label_membership": {
+          "wall_seconds": 0.141283852,
+          "cpu_seconds": 0.098741,
+          "tx_bytes": 6463962
+        },
+        "last_party_test": {
+          "wall_seconds": 1.743398744,
+          "cpu_seconds": 1.727951,
+          "tx_bytes": 7918738
+        },
+        "reconstruction": {
+          "wall_seconds": 0.024400492,
+          "cpu_seconds": 0.003374,
+          "tx_bytes": 2726288
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 65536,
+      "total": {
+        "wall_seconds": 1.938189721,
+        "cpu_seconds": 1.847334,
+        "tx_bytes": 18517532
+      },
+      "online": {
+        "wall_seconds": 1.9175273400000001,
+        "cpu_seconds": 1.8385690000000001,
+        "tx_bytes": 17108988
+      }
+    },
+    "m03-p16-intersection-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 3,
+      "exponent": 16,
+      "query": "intersection",
+      "threads": 1,
+      "verified": true,
+      "matches": 8192,
+      "transport": "tcp-loopback",
+      "connection_count": 2,
+      "connection_wall_seconds": 0.001518243,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.022265077,
+          "cpu_seconds": 0.011025,
+          "tx_bytes": 1408544
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.009456118,
+          "cpu_seconds": 0.009524,
+          "tx_bytes": 0
+        },
+        "label_membership": {
+          "wall_seconds": 0.148673153,
+          "cpu_seconds": 0.105861,
+          "tx_bytes": 6463962
+        },
+        "last_party_test": {
+          "wall_seconds": 0.141790469,
+          "cpu_seconds": 0.097156,
+          "tx_bytes": 6463986
+        },
+        "reconstruction": {
+          "wall_seconds": 0.024511589,
+          "cpu_seconds": 0.004409,
+          "tx_bytes": 2726288
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 65536,
+      "total": {
+        "wall_seconds": 0.346696406,
+        "cpu_seconds": 0.227975,
+        "tx_bytes": 17062780
+      },
+      "online": {
+        "wall_seconds": 0.324431329,
+        "cpu_seconds": 0.21695,
+        "tx_bytes": 15654236
+      }
+    },
+    "m03-p17-difference-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 3,
+      "exponent": 17,
+      "query": "difference",
+      "threads": 1,
+      "verified": true,
+      "matches": 16384,
+      "transport": "tcp-loopback",
+      "connection_count": 2,
+      "connection_wall_seconds": 0.001909502,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.041839336,
+          "cpu_seconds": 0.01694,
+          "tx_bytes": 2831648
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.018103149,
+          "cpu_seconds": 0.018233,
+          "tx_bytes": 0
+        },
+        "label_membership": {
+          "wall_seconds": 0.273249583,
+          "cpu_seconds": 0.186896,
+          "tx_bytes": 12611754
+        },
+        "last_party_test": {
+          "wall_seconds": 3.859803859,
+          "cpu_seconds": 3.766217,
+          "tx_bytes": 15508034
+        },
+        "reconstruction": {
+          "wall_seconds": 0.04881074,
+          "cpu_seconds": 0.011989,
+          "tx_bytes": 5470064
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 131072,
+      "total": {
+        "wall_seconds": 4.241806667,
+        "cpu_seconds": 4.000275,
+        "tx_bytes": 36421500
+      },
+      "online": {
+        "wall_seconds": 4.199967331,
+        "cpu_seconds": 3.9833350000000003,
+        "tx_bytes": 33589852
+      }
+    },
+    "m03-p17-intersection-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 3,
+      "exponent": 17,
+      "query": "intersection",
+      "threads": 1,
+      "verified": true,
+      "matches": 16384,
+      "transport": "tcp-loopback",
+      "connection_count": 2,
+      "connection_wall_seconds": 0.001473819,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.039379284,
+          "cpu_seconds": 0.017265,
+          "tx_bytes": 2831648
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.020922558,
+          "cpu_seconds": 0.021073,
+          "tx_bytes": 0
+        },
+        "label_membership": {
+          "wall_seconds": 0.266851889,
+          "cpu_seconds": 0.183423,
+          "tx_bytes": 12611754
+        },
+        "last_party_test": {
+          "wall_seconds": 0.275964867,
+          "cpu_seconds": 0.187406,
+          "tx_bytes": 12611778
+        },
+        "reconstruction": {
+          "wall_seconds": 0.047831921,
+          "cpu_seconds": 0.007488,
+          "tx_bytes": 5470064
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 131072,
+      "total": {
+        "wall_seconds": 0.650950519,
+        "cpu_seconds": 0.416655,
+        "tx_bytes": 33525244
+      },
+      "online": {
+        "wall_seconds": 0.611571235,
+        "cpu_seconds": 0.39938999999999997,
+        "tx_bytes": 30693596
+      }
+    },
+    "m03-p18-difference-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 3,
+      "exponent": 18,
+      "query": "difference",
+      "threads": 1,
+      "verified": true,
+      "matches": 32768,
+      "transport": "tcp-loopback",
+      "connection_count": 2,
+      "connection_wall_seconds": 0.002141681,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.077367422,
+          "cpu_seconds": 0.035958,
+          "tx_bytes": 5679136
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.071156961,
+          "cpu_seconds": 0.070979,
+          "tx_bytes": 0
+        },
+        "label_membership": {
+          "wall_seconds": 0.672866331,
+          "cpu_seconds": 0.511988,
+          "tx_bytes": 24892474
+        },
+        "last_party_test": {
+          "wall_seconds": 8.37460286,
+          "cpu_seconds": 8.289839,
+          "tx_bytes": 30874874
+        },
+        "reconstruction": {
+          "wall_seconds": 0.101311949,
+          "cpu_seconds": 0.02102,
+          "tx_bytes": 10975088
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 262144,
+      "total": {
+        "wall_seconds": 9.297305523,
+        "cpu_seconds": 8.929784000000001,
+        "tx_bytes": 72421572
+      },
+      "online": {
+        "wall_seconds": 9.219938101,
+        "cpu_seconds": 8.893826,
+        "tx_bytes": 66742436
+      }
+    },
+    "m03-p18-intersection-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 3,
+      "exponent": 18,
+      "query": "intersection",
+      "threads": 1,
+      "verified": true,
+      "matches": 32768,
+      "transport": "tcp-loopback",
+      "connection_count": 2,
+      "connection_wall_seconds": 0.001544049,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.101762087,
+          "cpu_seconds": 0.0388,
+          "tx_bytes": 5679136
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.042860522,
+          "cpu_seconds": 0.042625,
+          "tx_bytes": 0
+        },
+        "label_membership": {
+          "wall_seconds": 0.591384467,
+          "cpu_seconds": 0.427844,
+          "tx_bytes": 24892474
+        },
+        "last_party_test": {
+          "wall_seconds": 0.604605859,
+          "cpu_seconds": 0.429731,
+          "tx_bytes": 24892498
+        },
+        "reconstruction": {
+          "wall_seconds": 0.098677231,
+          "cpu_seconds": 0.018723,
+          "tx_bytes": 10975088
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 262144,
+      "total": {
+        "wall_seconds": 1.439290166,
+        "cpu_seconds": 0.957723,
+        "tx_bytes": 66439196
+      },
+      "online": {
+        "wall_seconds": 1.337528079,
+        "cpu_seconds": 0.9189229999999999,
+        "tx_bytes": 60760060
+      }
+    },
+    "m03-p19-difference-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 3,
+      "exponent": 19,
+      "query": "difference",
+      "threads": 1,
+      "verified": true,
+      "matches": 65536,
+      "transport": "tcp-loopback",
+      "connection_count": 2,
+      "connection_wall_seconds": 0.004689023,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.152207716,
+          "cpu_seconds": 0.069254,
+          "tx_bytes": 11376160
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.082885275,
+          "cpu_seconds": 0.083307,
+          "tx_bytes": 0
+        },
+        "label_membership": {
+          "wall_seconds": 1.172227772,
+          "cpu_seconds": 0.840945,
+          "tx_bytes": 49557210
+        },
+        "last_party_test": {
+          "wall_seconds": 16.19377492,
+          "cpu_seconds": 15.978144,
+          "tx_bytes": 62055370
+        },
+        "reconstruction": {
+          "wall_seconds": 0.198560504,
+          "cpu_seconds": 0.042655,
+          "tx_bytes": 22020112
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 524288,
+      "total": {
+        "wall_seconds": 17.799656187,
+        "cpu_seconds": 17.014305,
+        "tx_bytes": 145008852
+      },
+      "online": {
+        "wall_seconds": 17.647448471,
+        "cpu_seconds": 16.945051,
+        "tx_bytes": 133632692
+      }
+    },
+    "m03-p19-intersection-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 3,
+      "exponent": 19,
+      "query": "intersection",
+      "threads": 1,
+      "verified": true,
+      "matches": 65536,
+      "transport": "tcp-loopback",
+      "connection_count": 2,
+      "connection_wall_seconds": 0.003061481,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.153346971,
+          "cpu_seconds": 0.070358,
+          "tx_bytes": 11376160
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.084304384,
+          "cpu_seconds": 0.084666,
+          "tx_bytes": 0
+        },
+        "label_membership": {
+          "wall_seconds": 1.220759071,
+          "cpu_seconds": 0.910998,
+          "tx_bytes": 49557210
+        },
+        "last_party_test": {
+          "wall_seconds": 1.218879773,
+          "cpu_seconds": 0.891144,
+          "tx_bytes": 49557234
+        },
+        "reconstruction": {
+          "wall_seconds": 0.197616097,
+          "cpu_seconds": 0.037595,
+          "tx_bytes": 22020112
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 524288,
+      "total": {
+        "wall_seconds": 2.8749062960000002,
+        "cpu_seconds": 1.994761,
+        "tx_bytes": 132510716
+      },
+      "online": {
+        "wall_seconds": 2.721559325,
+        "cpu_seconds": 1.924403,
+        "tx_bytes": 121134556
+      }
+    },
+    "m03-p20-difference-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 3,
+      "exponent": 20,
+      "query": "difference",
+      "threads": 1,
+      "verified": true,
+      "matches": 131072,
+      "transport": "tcp-loopback",
+      "connection_count": 2,
+      "connection_wall_seconds": 0.001605018,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.30202174,
+          "cpu_seconds": 0.132117,
+          "tx_bytes": 22777888
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.198600628,
+          "cpu_seconds": 0.199149,
+          "tx_bytes": 0
+        },
+        "label_membership": {
+          "wall_seconds": 2.668476157,
+          "cpu_seconds": 2.032565,
+          "tx_bytes": 98989466
+        },
+        "last_party_test": {
+          "wall_seconds": 29.74133214,
+          "cpu_seconds": 29.440395,
+          "tx_bytes": 125052450
+        },
+        "reconstruction": {
+          "wall_seconds": 0.410382573,
+          "cpu_seconds": 0.088452,
+          "tx_bytes": 44180016
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 1048576,
+      "total": {
+        "wall_seconds": 33.320813238,
+        "cpu_seconds": 31.892678,
+        "tx_bytes": 290999820
+      },
+      "online": {
+        "wall_seconds": 33.018791498,
+        "cpu_seconds": 31.760561,
+        "tx_bytes": 268221932
+      }
+    },
+    "m03-p20-intersection-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 3,
+      "exponent": 20,
+      "query": "intersection",
+      "threads": 1,
+      "verified": true,
+      "matches": 131072,
+      "transport": "tcp-loopback",
+      "connection_count": 2,
+      "connection_wall_seconds": 0.003419288,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.307257522,
+          "cpu_seconds": 0.137743,
+          "tx_bytes": 22777888
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.221380467,
+          "cpu_seconds": 0.220708,
+          "tx_bytes": 0
+        },
+        "label_membership": {
+          "wall_seconds": 2.507146478,
+          "cpu_seconds": 1.847283,
+          "tx_bytes": 98989466
+        },
+        "last_party_test": {
+          "wall_seconds": 2.587397011,
+          "cpu_seconds": 1.92526,
+          "tx_bytes": 98989490
+        },
+        "reconstruction": {
+          "wall_seconds": 0.403893559,
+          "cpu_seconds": 0.088229,
+          "tx_bytes": 44180016
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 1048576,
+      "total": {
+        "wall_seconds": 6.027075037,
+        "cpu_seconds": 4.219223,
+        "tx_bytes": 264936860
+      },
+      "online": {
+        "wall_seconds": 5.719817515,
+        "cpu_seconds": 4.08148,
+        "tx_bytes": 242158972
+      }
+    },
+    "m05-p16-difference-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 5,
+      "exponent": 16,
+      "query": "difference",
+      "threads": 1,
+      "verified": true,
+      "matches": 8192,
+      "transport": "tcp-loopback",
+      "connection_count": 6,
+      "connection_wall_seconds": 0.004937256,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.023300702,
+          "cpu_seconds": 0.011486,
+          "tx_bytes": 1408640
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.056554074,
+          "cpu_seconds": 0.03301,
+          "tx_bytes": 2817088
+        },
+        "label_membership": {
+          "wall_seconds": 0.148269167,
+          "cpu_seconds": 0.106688,
+          "tx_bytes": 6463962
+        },
+        "last_party_test": {
+          "wall_seconds": 2.00000784,
+          "cpu_seconds": 1.987554,
+          "tx_bytes": 7918738
+        },
+        "reconstruction": {
+          "wall_seconds": 0.02429751,
+          "cpu_seconds": 0.004055,
+          "tx_bytes": 2726288
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 65536,
+      "total": {
+        "wall_seconds": 2.252429293,
+        "cpu_seconds": 2.142793,
+        "tx_bytes": 21334716
+      },
+      "online": {
+        "wall_seconds": 2.229128591,
+        "cpu_seconds": 2.131307,
+        "tx_bytes": 19926076
+      }
+    },
+    "m05-p16-intersection-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 5,
+      "exponent": 16,
+      "query": "intersection",
+      "threads": 1,
+      "verified": true,
+      "matches": 8192,
+      "transport": "tcp-loopback",
+      "connection_count": 6,
+      "connection_wall_seconds": 0.005881688,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.022281151,
+          "cpu_seconds": 0.010903,
+          "tx_bytes": 1408640
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.053484293,
+          "cpu_seconds": 0.030345,
+          "tx_bytes": 2817088
+        },
+        "label_membership": {
+          "wall_seconds": 0.153865382,
+          "cpu_seconds": 0.112594,
+          "tx_bytes": 6463962
+        },
+        "last_party_test": {
+          "wall_seconds": 0.145234483,
+          "cpu_seconds": 0.098919,
+          "tx_bytes": 6463986
+        },
+        "reconstruction": {
+          "wall_seconds": 0.024210863,
+          "cpu_seconds": 0.004162,
+          "tx_bytes": 2726288
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 65536,
+      "total": {
+        "wall_seconds": 0.399076172,
+        "cpu_seconds": 0.256923,
+        "tx_bytes": 19879964
+      },
+      "online": {
+        "wall_seconds": 0.376795021,
+        "cpu_seconds": 0.24602000000000002,
+        "tx_bytes": 18471324
+      }
+    },
+    "m05-p17-difference-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 5,
+      "exponent": 17,
+      "query": "difference",
+      "threads": 1,
+      "verified": true,
+      "matches": 16384,
+      "transport": "tcp-loopback",
+      "connection_count": 6,
+      "connection_wall_seconds": 0.004575062,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.043481154,
+          "cpu_seconds": 0.02142,
+          "tx_bytes": 2831744
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.110069287,
+          "cpu_seconds": 0.06592,
+          "tx_bytes": 5663296
+        },
+        "label_membership": {
+          "wall_seconds": 0.290783571,
+          "cpu_seconds": 0.205642,
+          "tx_bytes": 12611754
+        },
+        "last_party_test": {
+          "wall_seconds": 3.957502145,
+          "cpu_seconds": 3.915971,
+          "tx_bytes": 15508034
+        },
+        "reconstruction": {
+          "wall_seconds": 0.048464902,
+          "cpu_seconds": 0.008119,
+          "tx_bytes": 5470064
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 131072,
+      "total": {
+        "wall_seconds": 4.450301059,
+        "cpu_seconds": 4.217072,
+        "tx_bytes": 42084892
+      },
+      "online": {
+        "wall_seconds": 4.406819905,
+        "cpu_seconds": 4.195652,
+        "tx_bytes": 39253148
+      }
+    },
+    "m05-p17-intersection-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 5,
+      "exponent": 17,
+      "query": "intersection",
+      "threads": 1,
+      "verified": true,
+      "matches": 16384,
+      "transport": "tcp-loopback",
+      "connection_count": 6,
+      "connection_wall_seconds": 0.003940798,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.044125084,
+          "cpu_seconds": 0.022769,
+          "tx_bytes": 2831744
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.110568089,
+          "cpu_seconds": 0.066799,
+          "tx_bytes": 5663296
+        },
+        "label_membership": {
+          "wall_seconds": 0.28431144,
+          "cpu_seconds": 0.19931,
+          "tx_bytes": 12611754
+        },
+        "last_party_test": {
+          "wall_seconds": 0.286244214,
+          "cpu_seconds": 0.19652,
+          "tx_bytes": 12611778
+        },
+        "reconstruction": {
+          "wall_seconds": 0.049600182,
+          "cpu_seconds": 0.009189,
+          "tx_bytes": 5470064
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 131072,
+      "total": {
+        "wall_seconds": 0.774849009,
+        "cpu_seconds": 0.494587,
+        "tx_bytes": 39188636
+      },
+      "online": {
+        "wall_seconds": 0.730723925,
+        "cpu_seconds": 0.47181799999999996,
+        "tx_bytes": 36356892
+      }
+    },
+    "m05-p18-difference-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 5,
+      "exponent": 18,
+      "query": "difference",
+      "threads": 1,
+      "verified": true,
+      "matches": 32768,
+      "transport": "tcp-loopback",
+      "connection_count": 6,
+      "connection_wall_seconds": 0.004816916,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.082595132,
+          "cpu_seconds": 0.039654,
+          "tx_bytes": 5679232
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.213432214,
+          "cpu_seconds": 0.127019,
+          "tx_bytes": 11358272
+        },
+        "label_membership": {
+          "wall_seconds": 0.582940633,
+          "cpu_seconds": 0.416209,
+          "tx_bytes": 24892474
+        },
+        "last_party_test": {
+          "wall_seconds": 8.256116304,
+          "cpu_seconds": 8.125187,
+          "tx_bytes": 30874874
+        },
+        "reconstruction": {
+          "wall_seconds": 0.09923588,
+          "cpu_seconds": 0.0172,
+          "tx_bytes": 10975088
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 262144,
+      "total": {
+        "wall_seconds": 9.234320163000001,
+        "cpu_seconds": 8.725269,
+        "tx_bytes": 83779940
+      },
+      "online": {
+        "wall_seconds": 9.151725031000002,
+        "cpu_seconds": 8.685615,
+        "tx_bytes": 78100708
+      }
+    },
+    "m05-p18-intersection-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 5,
+      "exponent": 18,
+      "query": "intersection",
+      "threads": 1,
+      "verified": true,
+      "matches": 32768,
+      "transport": "tcp-loopback",
+      "connection_count": 6,
+      "connection_wall_seconds": 0.006354834,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.083150883,
+          "cpu_seconds": 0.041465,
+          "tx_bytes": 5679232
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.216061196,
+          "cpu_seconds": 0.129907,
+          "tx_bytes": 11358272
+        },
+        "label_membership": {
+          "wall_seconds": 0.61329098,
+          "cpu_seconds": 0.448154,
+          "tx_bytes": 24892474
+        },
+        "last_party_test": {
+          "wall_seconds": 0.622858247,
+          "cpu_seconds": 0.447467,
+          "tx_bytes": 24892498
+        },
+        "reconstruction": {
+          "wall_seconds": 0.097525267,
+          "cpu_seconds": 0.016208,
+          "tx_bytes": 10975088
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 262144,
+      "total": {
+        "wall_seconds": 1.6328865730000002,
+        "cpu_seconds": 1.083201,
+        "tx_bytes": 77797564
+      },
+      "online": {
+        "wall_seconds": 1.54973569,
+        "cpu_seconds": 1.041736,
+        "tx_bytes": 72118332
+      }
+    },
+    "m05-p19-difference-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 5,
+      "exponent": 19,
+      "query": "difference",
+      "threads": 1,
+      "verified": true,
+      "matches": 65536,
+      "transport": "tcp-loopback",
+      "connection_count": 6,
+      "connection_wall_seconds": 0.005164442,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.159550615,
+          "cpu_seconds": 0.074557,
+          "tx_bytes": 11376256
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.429139224,
+          "cpu_seconds": 0.260286,
+          "tx_bytes": 22752320
+        },
+        "label_membership": {
+          "wall_seconds": 1.219949049,
+          "cpu_seconds": 0.888029,
+          "tx_bytes": 49557210
+        },
+        "last_party_test": {
+          "wall_seconds": 14.05158362,
+          "cpu_seconds": 13.870609,
+          "tx_bytes": 62055370
+        },
+        "reconstruction": {
+          "wall_seconds": 0.197776229,
+          "cpu_seconds": 0.041101,
+          "tx_bytes": 22020112
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 524288,
+      "total": {
+        "wall_seconds": 16.057998737000002,
+        "cpu_seconds": 15.134582,
+        "tx_bytes": 167761268
+      },
+      "online": {
+        "wall_seconds": 15.898448122000001,
+        "cpu_seconds": 15.060025,
+        "tx_bytes": 156385012
+      }
+    },
+    "m05-p19-intersection-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 5,
+      "exponent": 19,
+      "query": "intersection",
+      "threads": 1,
+      "verified": true,
+      "matches": 65536,
+      "transport": "tcp-loopback",
+      "connection_count": 6,
+      "connection_wall_seconds": 0.006036034,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.161850419,
+          "cpu_seconds": 0.075506,
+          "tx_bytes": 11376256
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.435771458,
+          "cpu_seconds": 0.263273,
+          "tx_bytes": 22752320
+        },
+        "label_membership": {
+          "wall_seconds": 1.220467017,
+          "cpu_seconds": 0.89081,
+          "tx_bytes": 49557210
+        },
+        "last_party_test": {
+          "wall_seconds": 1.272264393,
+          "cpu_seconds": 0.935868,
+          "tx_bytes": 49557234
+        },
+        "reconstruction": {
+          "wall_seconds": 0.210709856,
+          "cpu_seconds": 0.055178,
+          "tx_bytes": 22020112
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 524288,
+      "total": {
+        "wall_seconds": 3.301063143,
+        "cpu_seconds": 2.220635,
+        "tx_bytes": 155263132
+      },
+      "online": {
+        "wall_seconds": 3.139212724,
+        "cpu_seconds": 2.145129,
+        "tx_bytes": 143886876
+      }
+    },
+    "m05-p20-difference-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 5,
+      "exponent": 20,
+      "query": "difference",
+      "threads": 1,
+      "verified": true,
+      "matches": 131072,
+      "transport": "tcp-loopback",
+      "connection_count": 6,
+      "connection_wall_seconds": 0.004096569,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.328246535,
+          "cpu_seconds": 0.161991,
+          "tx_bytes": 22777984
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.877130576,
+          "cpu_seconds": 0.538771,
+          "tx_bytes": 45555776
+        },
+        "label_membership": {
+          "wall_seconds": 2.627538317,
+          "cpu_seconds": 1.950106,
+          "tx_bytes": 98989466
+        },
+        "last_party_test": {
+          "wall_seconds": 31.52399982,
+          "cpu_seconds": 31.164601,
+          "tx_bytes": 125052450
+        },
+        "reconstruction": {
+          "wall_seconds": 0.415844213,
+          "cpu_seconds": 0.110876,
+          "tx_bytes": 44180016
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 1048576,
+      "total": {
+        "wall_seconds": 35.772759461,
+        "cpu_seconds": 33.926345,
+        "tx_bytes": 336555692
+      },
+      "online": {
+        "wall_seconds": 35.444512926,
+        "cpu_seconds": 33.764354000000004,
+        "tx_bytes": 313777708
+      }
+    },
+    "m05-p20-intersection-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 5,
+      "exponent": 20,
+      "query": "intersection",
+      "threads": 1,
+      "verified": true,
+      "matches": 131072,
+      "transport": "tcp-loopback",
+      "connection_count": 6,
+      "connection_wall_seconds": 0.004087823,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.321901658,
+          "cpu_seconds": 0.160644,
+          "tx_bytes": 22777984
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.880300964,
+          "cpu_seconds": 0.552502,
+          "tx_bytes": 45555776
+        },
+        "label_membership": {
+          "wall_seconds": 2.659124232,
+          "cpu_seconds": 2.025048,
+          "tx_bytes": 98989466
+        },
+        "last_party_test": {
+          "wall_seconds": 2.521947493,
+          "cpu_seconds": 1.856514,
+          "tx_bytes": 98989490
+        },
+        "reconstruction": {
+          "wall_seconds": 0.410004423,
+          "cpu_seconds": 0.095733,
+          "tx_bytes": 44180016
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 1048576,
+      "total": {
+        "wall_seconds": 6.79327877,
+        "cpu_seconds": 4.690441,
+        "tx_bytes": 310492732
+      },
+      "online": {
+        "wall_seconds": 6.471377112,
+        "cpu_seconds": 4.529797,
+        "tx_bytes": 287714748
+      }
+    },
+    "m10-p16-difference-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 10,
+      "exponent": 16,
+      "query": "difference",
+      "threads": 1,
+      "verified": true,
+      "matches": 8192,
+      "transport": "tcp-loopback",
+      "connection_count": 16,
+      "connection_wall_seconds": 0.010039804,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.026419532,
+          "cpu_seconds": 0.014517,
+          "tx_bytes": 1408880
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.164974141,
+          "cpu_seconds": 0.083363,
+          "tx_bytes": 9859808
+        },
+        "label_membership": {
+          "wall_seconds": 0.148348792,
+          "cpu_seconds": 0.105574,
+          "tx_bytes": 6463962
+        },
+        "last_party_test": {
+          "wall_seconds": 1.865127496,
+          "cpu_seconds": 1.836433,
+          "tx_bytes": 7918738
+        },
+        "reconstruction": {
+          "wall_seconds": 0.024674167,
+          "cpu_seconds": 0.004069,
+          "tx_bytes": 2726288
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 65536,
+      "total": {
+        "wall_seconds": 2.229544128,
+        "cpu_seconds": 2.043956,
+        "tx_bytes": 28377676
+      },
+      "online": {
+        "wall_seconds": 2.203124596,
+        "cpu_seconds": 2.029439,
+        "tx_bytes": 26968796
+      }
+    },
+    "m10-p16-intersection-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 10,
+      "exponent": 16,
+      "query": "intersection",
+      "threads": 1,
+      "verified": true,
+      "matches": 8192,
+      "transport": "tcp-loopback",
+      "connection_count": 16,
+      "connection_wall_seconds": 0.010123427,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.02542513,
+          "cpu_seconds": 0.01365,
+          "tx_bytes": 1408880
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.168637372,
+          "cpu_seconds": 0.088248,
+          "tx_bytes": 9859808
+        },
+        "label_membership": {
+          "wall_seconds": 0.155366642,
+          "cpu_seconds": 0.111954,
+          "tx_bytes": 6463962
+        },
+        "last_party_test": {
+          "wall_seconds": 0.142279632,
+          "cpu_seconds": 0.095502,
+          "tx_bytes": 6463986
+        },
+        "reconstruction": {
+          "wall_seconds": 0.02455589,
+          "cpu_seconds": 0.004393,
+          "tx_bytes": 2726288
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 65536,
+      "total": {
+        "wall_seconds": 0.516264666,
+        "cpu_seconds": 0.313747,
+        "tx_bytes": 26922924
+      },
+      "online": {
+        "wall_seconds": 0.490839536,
+        "cpu_seconds": 0.300097,
+        "tx_bytes": 25514044
+      }
+    },
+    "m10-p17-difference-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 10,
+      "exponent": 17,
+      "query": "difference",
+      "threads": 1,
+      "verified": true,
+      "matches": 16384,
+      "transport": "tcp-loopback",
+      "connection_count": 16,
+      "connection_wall_seconds": 0.009975246,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.048641398,
+          "cpu_seconds": 0.02626,
+          "tx_bytes": 2831984
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.318558492,
+          "cpu_seconds": 0.160725,
+          "tx_bytes": 19821536
+        },
+        "label_membership": {
+          "wall_seconds": 0.289266944,
+          "cpu_seconds": 0.204714,
+          "tx_bytes": 12611754
+        },
+        "last_party_test": {
+          "wall_seconds": 3.720801356,
+          "cpu_seconds": 3.657964,
+          "tx_bytes": 15508034
+        },
+        "reconstruction": {
+          "wall_seconds": 0.049180061,
+          "cpu_seconds": 0.00877,
+          "tx_bytes": 5470064
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 131072,
+      "total": {
+        "wall_seconds": 4.426448251,
+        "cpu_seconds": 4.058433,
+        "tx_bytes": 56243372
+      },
+      "online": {
+        "wall_seconds": 4.377806853,
+        "cpu_seconds": 4.032173,
+        "tx_bytes": 53411388
+      }
+    },
+    "m10-p17-intersection-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 10,
+      "exponent": 17,
+      "query": "intersection",
+      "threads": 1,
+      "verified": true,
+      "matches": 16384,
+      "transport": "tcp-loopback",
+      "connection_count": 16,
+      "connection_wall_seconds": 0.009061215,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.047798983,
+          "cpu_seconds": 0.025737,
+          "tx_bytes": 2831984
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.321330242,
+          "cpu_seconds": 0.163027,
+          "tx_bytes": 19821536
+        },
+        "label_membership": {
+          "wall_seconds": 0.282216364,
+          "cpu_seconds": 0.197932,
+          "tx_bytes": 12611754
+        },
+        "last_party_test": {
+          "wall_seconds": 0.295838478,
+          "cpu_seconds": 0.209292,
+          "tx_bytes": 12611778
+        },
+        "reconstruction": {
+          "wall_seconds": 0.047728604,
+          "cpu_seconds": 0.007877,
+          "tx_bytes": 5470064
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 131072,
+      "total": {
+        "wall_seconds": 0.994912671,
+        "cpu_seconds": 0.603865,
+        "tx_bytes": 53347116
+      },
+      "online": {
+        "wall_seconds": 0.947113688,
+        "cpu_seconds": 0.578128,
+        "tx_bytes": 50515132
+      }
+    },
+    "m10-p18-difference-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 10,
+      "exponent": 18,
+      "query": "difference",
+      "threads": 1,
+      "verified": true,
+      "matches": 32768,
+      "transport": "tcp-loopback",
+      "connection_count": 16,
+      "connection_wall_seconds": 0.009553157,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.092558567,
+          "cpu_seconds": 0.050608,
+          "tx_bytes": 5679472
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.632942687,
+          "cpu_seconds": 0.330577,
+          "tx_bytes": 39753952
+        },
+        "label_membership": {
+          "wall_seconds": 0.553025094,
+          "cpu_seconds": 0.385581,
+          "tx_bytes": 24892474
+        },
+        "last_party_test": {
+          "wall_seconds": 6.8868225,
+          "cpu_seconds": 6.787924,
+          "tx_bytes": 30874874
+        },
+        "reconstruction": {
+          "wall_seconds": 0.10433873,
+          "cpu_seconds": 0.025532,
+          "tx_bytes": 10975088
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 262144,
+      "total": {
+        "wall_seconds": 8.269687578,
+        "cpu_seconds": 7.580222,
+        "tx_bytes": 112175860
+      },
+      "online": {
+        "wall_seconds": 8.177129011,
+        "cpu_seconds": 7.5296140000000005,
+        "tx_bytes": 106496388
+      }
+    },
+    "m10-p18-intersection-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 10,
+      "exponent": 18,
+      "query": "intersection",
+      "threads": 1,
+      "verified": true,
+      "matches": 32768,
+      "transport": "tcp-loopback",
+      "connection_count": 16,
+      "connection_wall_seconds": 0.009494591,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.090146022,
+          "cpu_seconds": 0.047335,
+          "tx_bytes": 5679472
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 0.630589285,
+          "cpu_seconds": 0.325859,
+          "tx_bytes": 39753952
+        },
+        "label_membership": {
+          "wall_seconds": 0.57716769,
+          "cpu_seconds": 0.422757,
+          "tx_bytes": 24892474
+        },
+        "last_party_test": {
+          "wall_seconds": 0.578456907,
+          "cpu_seconds": 0.395753,
+          "tx_bytes": 24892498
+        },
+        "reconstruction": {
+          "wall_seconds": 0.099038728,
+          "cpu_seconds": 0.01652,
+          "tx_bytes": 10975088
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 262144,
+      "total": {
+        "wall_seconds": 1.975398632,
+        "cpu_seconds": 1.208224,
+        "tx_bytes": 106193484
+      },
+      "online": {
+        "wall_seconds": 1.88525261,
+        "cpu_seconds": 1.160889,
+        "tx_bytes": 100514012
+      }
+    },
+    "m10-p19-difference-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 10,
+      "exponent": 19,
+      "query": "difference",
+      "threads": 1,
+      "verified": true,
+      "matches": 65536,
+      "transport": "tcp-loopback",
+      "connection_count": 16,
+      "connection_wall_seconds": 0.009781864,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.183398671,
+          "cpu_seconds": 0.098127,
+          "tx_bytes": 11376496
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 1.278514243,
+          "cpu_seconds": 0.685999,
+          "tx_bytes": 79633120
+        },
+        "label_membership": {
+          "wall_seconds": 1.164770937,
+          "cpu_seconds": 0.828765,
+          "tx_bytes": 49557210
+        },
+        "last_party_test": {
+          "wall_seconds": 15.39500524,
+          "cpu_seconds": 15.170047,
+          "tx_bytes": 62055370
+        },
+        "reconstruction": {
+          "wall_seconds": 0.20293028,
+          "cpu_seconds": 0.040771,
+          "tx_bytes": 22020112
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 524288,
+      "total": {
+        "wall_seconds": 18.224619371,
+        "cpu_seconds": 16.823709,
+        "tx_bytes": 224642308
+      },
+      "online": {
+        "wall_seconds": 18.0412207,
+        "cpu_seconds": 16.725582,
+        "tx_bytes": 213265812
+      }
+    },
+    "m10-p19-intersection-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 10,
+      "exponent": 19,
+      "query": "intersection",
+      "threads": 1,
+      "verified": true,
+      "matches": 65536,
+      "transport": "tcp-loopback",
+      "connection_count": 16,
+      "connection_wall_seconds": 0.011060272,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.182462517,
+          "cpu_seconds": 0.098203,
+          "tx_bytes": 11376496
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 1.357708487,
+          "cpu_seconds": 0.779801,
+          "tx_bytes": 79633120
+        },
+        "label_membership": {
+          "wall_seconds": 1.241309055,
+          "cpu_seconds": 0.917859,
+          "tx_bytes": 49557210
+        },
+        "last_party_test": {
+          "wall_seconds": 1.164041605,
+          "cpu_seconds": 0.845802,
+          "tx_bytes": 49557234
+        },
+        "reconstruction": {
+          "wall_seconds": 0.197511198,
+          "cpu_seconds": 0.039885,
+          "tx_bytes": 22020112
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 524288,
+      "total": {
+        "wall_seconds": 4.143032862,
+        "cpu_seconds": 2.68155,
+        "tx_bytes": 212144172
+      },
+      "online": {
+        "wall_seconds": 3.9605703450000003,
+        "cpu_seconds": 2.583347,
+        "tx_bytes": 200767676
+      }
+    },
+    "m10-p20-difference-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 10,
+      "exponent": 20,
+      "query": "difference",
+      "threads": 1,
+      "verified": true,
+      "matches": 131072,
+      "transport": "tcp-loopback",
+      "connection_count": 16,
+      "connection_wall_seconds": 0.008896713,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.35360646,
+          "cpu_seconds": 0.189299,
+          "tx_bytes": 22778224
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 2.600047107,
+          "cpu_seconds": 1.449045,
+          "tx_bytes": 159445216
+        },
+        "label_membership": {
+          "wall_seconds": 2.585140158,
+          "cpu_seconds": 1.956547,
+          "tx_bytes": 98989466
+        },
+        "last_party_test": {
+          "wall_seconds": 29.40909765,
+          "cpu_seconds": 29.054767,
+          "tx_bytes": 125052450
+        },
+        "reconstruction": {
+          "wall_seconds": 0.424399013,
+          "cpu_seconds": 0.116908,
+          "tx_bytes": 44180016
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 1048576,
+      "total": {
+        "wall_seconds": 35.372290388,
+        "cpu_seconds": 32.766566,
+        "tx_bytes": 450445372
+      },
+      "online": {
+        "wall_seconds": 35.018683928,
+        "cpu_seconds": 32.577267,
+        "tx_bytes": 427667148
+      }
+    },
+    "m10-p20-intersection-r01": {
+      "backend": "rr22-softspoken",
+      "parties": 10,
+      "exponent": 20,
+      "query": "intersection",
+      "threads": 1,
+      "verified": true,
+      "matches": 131072,
+      "transport": "tcp-loopback",
+      "connection_count": 16,
+      "connection_wall_seconds": 0.011349064,
+      "phases": {
+        "offline": {
+          "wall_seconds": 0.356440349,
+          "cpu_seconds": 0.189011,
+          "tx_bytes": 22778224
+        },
+        "okvs_aggregation": {
+          "wall_seconds": 2.608658602,
+          "cpu_seconds": 1.454058,
+          "tx_bytes": 159445216
+        },
+        "label_membership": {
+          "wall_seconds": 2.605054113,
+          "cpu_seconds": 1.96032,
+          "tx_bytes": 98989466
+        },
+        "last_party_test": {
+          "wall_seconds": 2.601524502,
+          "cpu_seconds": 1.946636,
+          "tx_bytes": 98989490
+        },
+        "reconstruction": {
+          "wall_seconds": 0.406181406,
+          "cpu_seconds": 0.08784,
+          "tx_bytes": 44180016
+        }
+      },
+      "trial": 1,
+      "elements_per_party": 1048576,
+      "total": {
+        "wall_seconds": 8.577858972,
+        "cpu_seconds": 5.637865000000001,
+        "tx_bytes": 424382412
+      },
+      "online": {
+        "wall_seconds": 8.221418623,
+        "cpu_seconds": 5.448854,
+        "tx_bytes": 401604188
+      }
+    }
+  }
+}

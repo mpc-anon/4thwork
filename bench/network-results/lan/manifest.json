@@ -1,0 +1,79 @@
+{
+  "platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_visible": 16,
+  "backend": "/usr/local/bin/align-native",
+  "image_id": "sha256:5c4c7108c7f8c1b23f834650f45d4fb239f1e945cd7cca494fae327f831de1bb",
+  "jobs": 1,
+  "threads": 1,
+  "case_count": 30,
+  "parties": [
+    3,
+    5,
+    10
+  ],
+  "exponents": [
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "queries": [
+    "intersection",
+    "difference"
+  ],
+  "repeats": 1,
+  "timeout_seconds": 900,
+  "transport": "tcp-loopback",
+  "network": {
+    "profile": "lan",
+    "interface": "lo",
+    "qdisc": "netem",
+    "configured_one_way_delay_us": 100,
+    "nominal_rtt_ms": 0.2,
+    "configured_shared_rate_mbit_s": 1000,
+    "queue_limit_packets": 50000,
+    "ping_rtt_ms": {
+      "min": 0.317,
+      "mean": 0.529,
+      "max": 0.992
+    },
+    "tcp_calibration": {
+      "bytes": 8388608,
+      "seconds": 0.07031559701135848,
+      "goodput_mbit_s": 954.3951392343226
+    },
+    "qdisc_before": [
+      {
+        "kind": "netem",
+        "handle": "8003:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 50000,
+          "delay": {
+            "delay": 9.9968e-05,
+            "jitter": 0,
+            "correlation": 0
+          },
+          "rate": {
+            "rate": 125000000,
+            "packetoverhead": 0,
+            "cellsize": 0,
+            "celloverhead": 0
+          },
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 8405386,
+        "packets": 249,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  }
+}

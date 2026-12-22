@@ -9,7 +9,8 @@ queries.
 
 The repository contains a Python reference implementation for inspecting
 the protocol, a C++ benchmark using RR22 and libOTe, and the measurements
-from a Docker run that verified all 30 large-set cases.
+from Docker runs that verified 30 in-process cases and 60 TCP cases
+under simulated LAN and WAN conditions.
 
 ## Visual overview
 
@@ -31,7 +32,7 @@ mindmap
     Read the measurements
       3, 5, and 10 parties
       65536 to 1048576 identifiers per party
-      Wall time, CPU time, and bytes sent
+      Offline and online wall time and bytes sent
       Compare phases and validate outputs
 ```
 
@@ -42,6 +43,7 @@ mindmap
 | Configure Docker and build the same native backend | [Docker setup, targets, and dependency pins](REPRODUCE.md#1-prepare-the-host) |
 | Understand the inputs and outputs from a concrete example | [Three-party walkthrough](#quickstart-three-parties) |
 | Run the full benchmark in the background | [Benchmark launch commands](REPRODUCE.md#4-launch-the-matrix-in-the-background) |
+| Run the simulated LAN and WAN benchmarks | [TCP network experiments](REPRODUCE.md#6-run-the-simulated-lan-and-wan-experiments) |
 | Inspect the measured values and reproduce their units | [Dataset, metric definitions, and measured matrix](bench/baseline/README.md) |
 | Review the code and leakage model | [Implementation map](#implementation-map) and [receiver leakage policy](#receiver-leakage-policy) |
 
@@ -111,6 +113,20 @@ all parameter combinations and explains the five measured phases.
 
 ![Recorded matrix validation summary showing 30 verified cases and measured totals for the largest two cases](docs/images/batch-results.png)
 
+## Simulated LAN and WAN
+
+The TCP runs verified the full 30-case matrix under each network profile.
+LAN and WAN shared one Docker Desktop host and used separate network
+namespaces, with one case running at a time per profile. Mean measured
+RTT was 0.529 ms on LAN and 80.246 ms on WAN.
+
+| 10 parties, \(2^{20}\) identifiers each | LAN offline / online | WAN offline / online | Total MB, either profile |
+|---|---:|---:|---:|
+| Intersection | 0.356 s / 8.22 s | 2.237 s / 33.34 s | 424.4 |
+| Asymmetric difference | 0.354 s / 35.02 s | 2.266 s / 62.15 s | 450.4 |
+
+[Measurements, calibration, and smoke records](bench/network-results/README.md) · [Docker commands](REPRODUCE.md#6-run-the-simulated-lan-and-wan-experiments)
+
 ## Implementation map
 
 | Path | What it contains |
@@ -121,7 +137,8 @@ all parameter combinations and explains the five measured phases.
 | [Native benchmark](native/align_bench.cpp) | RR22 Baxos, VOLE-OPPRF, secret-shared membership via RR22 circuit PSI, SoftSpoken random OT, and per-phase measurements |
 | [Build adapter](native/prepare.py) | Archive integrity checks and API compatibility changes for the pinned volePSI/libOTe pair |
 | [Batch runner](bench/run.py) | Case scheduling, per-case verification, error logs, and JSON/CSV output |
-| [Dockerfile](Dockerfile) | Separate `reference` and `experiment` build targets |
+| [TCP network runner](bench/network.py) | Isolated loopback shaping, measured RTT and TCP goodput, and verification for LAN and WAN |
+| [Dockerfile](Dockerfile) | `reference`, `experiment`, and `network` build targets |
 
 ## Receiver leakage policy
 

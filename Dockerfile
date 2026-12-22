@@ -10,7 +10,7 @@ COPY examples ./examples
 COPY bench ./bench
 ENTRYPOINT ["python"]
 
-FROM ${FASTUPSI_IMAGE} AS experiment
+FROM ${FASTUPSI_IMAGE} AS native-build
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
 COPY native ./native
@@ -32,3 +32,11 @@ RUN cmake -S /opt/align-rr22/source -B /opt/align-rr22/build \
 COPY bench ./bench
 ENTRYPOINT []
 CMD ["python3", "-m", "bench.run", "--help"]
+FROM native-build AS network
+USER root
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends iproute2 iputils-ping \
+ && rm -rf /var/lib/apt/lists/*
+CMD ["python3", "-m", "bench.network", "--help"]
+
+FROM native-build AS experiment

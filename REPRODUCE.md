@@ -138,3 +138,58 @@ execution under the recorded concurrency. Both CPU and communication
 metrics are aggregate system costs for a case. The [receiver leakage
 policy](README.md#receiver-leakage-policy) applies to the native and
 reference configurations.
+
+## 6. Run the simulated LAN and WAN experiments
+
+The TCP benchmark runs the same two queries and input matrix from step 4.
+Each container runs one case at a time with one requested native worker
+per primitive invocation and one repetition. A case uses persistent
+loopback TCP channels between logical endpoints. Both profiles can run
+concurrently in separate containers on the same host.
+
+| Profile | One-way delay | Nominal RTT | Shared loopback rate |
+|---|---:|---:|---:|
+| LAN | 100 µs | 0.2 ms | 1,000 Mbit/s |
+| WAN | 40 ms | 80 ms | 200 Mbit/s |
+
+The Docker host kernel must support Linux `sch_netem`. Each container
+runs with `--network none` and `--cap-add NET_ADMIN`. The runner checks
+that its network namespace contains only `lo` before shaping traffic.
+All logical TCP links in that container share the loopback queue.
+Actual RTT and achievable throughput are recorded during calibration.
+
+On Windows, run `run-docker-network.cmd` from the repository root in
+Command Prompt. It builds the image, verifies three small cases under
+each profile, and launches the two detached runs if both checks succeed.
+It prints the log and per-profile result locations. On Bash, use:
+
+```bash
+docker build --platform linux/amd64 --target network -t 4thwork-network .
+mkdir -p results
+dest=$(mktemp -d "$(pwd)/results/network.XXXXXX")
+image=$(docker image inspect 4thwork-network --format '{{.Id}}')
+for profile in lan wan; do
+  docker run --rm --network none --cap-add NET_ADMIN \
+    --mount "type=bind,source=$dest,target=/results" -e ALIGN_ISOLATED_NETWORK=1 \
+    "$image" python3 -m bench.network "$profile" --smoke --output "/results/$profile-smoke" || exit 1
+done
+for profile in lan wan; do
+  docker run -d --name "4thwork-$(basename "$dest")-$profile" \
+    --network none --cap-add NET_ADMIN \
+    --mount "type=bind,source=$dest,target=/results" \
+    -e ALIGN_ISOLATED_NETWORK=1 -e "ALIGN_IMAGE_ID=$image" \
+    "$image" python3 -m bench.network "$profile" --output "/results/$profile"
+done
+```
+
+For each profile, check the container exit status and the corresponding
+`summary.json`. Each summary should report 30 verified cases with an
+empty `failures` object. The adjacent `*-network.json` records the
+configured profile, ping RTT, an 8 MiB TCP goodput check, and queue
+counters. `metrics.csv` contains per-phase rows and `online` and
+`total` aggregates. Offline wall time is the time for the preparation
+phase. Online wall time sums OKVS aggregation, label membership, the
+last-party test, and reconstruction with correctness checking. TCP
+connection setup is recorded separately in each case JSON. Transmitted
+bytes sum the coproto send counters across the endpoints. TCP/IP headers
+and retransmissions are outside this accounting.

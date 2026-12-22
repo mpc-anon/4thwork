@@ -1,4 +1,5 @@
 #include "volePSI/Paxos.h"
+#include "coproto/Socket/AsioSocket.h"
 #include "volePSI/RsCpsi.h"
 #include "volePSI/RsOpprf.h"
 #include "volePSI/SimpleIndex.h"
@@ -11,7 +12,10 @@
 #include <future>
 #include <iomanip>
 #include <iostream>
+#include <optional>
 #include <stdexcept>
+#include <string>
+#include <thread>
 #include <string_view>
 #include <vector>
 
@@ -44,8 +48,31 @@ template<class F> Metrics timed(F fn) {
             double(std::clock() - cpu) / CLOCKS_PER_SEC, bytes};
 }
 
-template<class Left, class Right> u64 communicate(Left left, Right right) {
-    auto channels = LocalAsyncSocket::makePair();
+
+struct Link {
+    std::optional<std::array<Socket, 2>> tcpSockets;
+};
+
+Link open_link(bool tcp, u64 port) {
+    if (!tcp) return {};
+    const auto address = std::string("127.0.0.1:") + std::to_string(port);
+    auto accept = std::async(std::launch::async, [&] {
+        return coproto::asioConnect(address, true);
+    });
+    Socket client;
+    for (unsigned attempt = 0;; ++attempt) {
+        try {
+            client = coproto::asioConnect(address, false);
+            break;
+        } catch (...) {
+            if (attempt == 499) throw;
+            std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        }
+    }
+    return {std::array<Socket, 2>{accept.get(), std::move(client)}};
+}
+
+template<class Left, class Right> u64 communicate(Link& link, Left left, Right right) {
     auto run = [](auto& channel, auto& task) {
         try {
             task(channel);
@@ -55,16 +82,23 @@ template<class Left, class Right> u64 communicate(Left left, Right right) {
             throw;
         }
     };
-    auto peer = std::async(std::launch::async, [&] { run(channels[1], right); });
-    run(channels[0], left);
-    peer.get();
-    return channels[0].bytesSent() + channels[1].bytesSent();
+    auto exchange = [&](auto& sockets) {
+        auto sent = [&] { return sockets[0].bytesSent() + sockets[1].bytesSent(); };
+        const auto before = sent();
+        auto peer = std::async(std::launch::async, [&] { run(sockets[1], right); });
+        run(sockets[0], left);
+        peer.get();
+        return sent() - before;
+    };
+    if (link.tcpSockets) return exchange(*link.tcpSockets);
+    auto local = LocalAsyncSocket::makePair();
+    return exchange(local);
 }
 
-template<class T> u64 wire(const T& outgoing, T& incoming) {
-    return communicate(
-        [&](Socket& c) { macoro::sync_wait(c.send(outgoing)); },
-        [&](Socket& c) { macoro::sync_wait(c.recv(incoming)); });
+template<class T> u64 wire(Link& link, const T& outgoing, T& incoming, bool reverse = false) {
+    auto send = [&](Socket& socket) { macoro::sync_wait(socket.send(outgoing)); };
+    auto receive = [&](Socket& socket) { macoro::sync_wait(socket.recv(incoming)); };
+    return reverse ? communicate(link, receive, send) : communicate(link, send, receive);
 }
 
 struct Predicate {
@@ -76,10 +110,10 @@ struct Predicate {
 
 // Assign independent masks to the receiver's cuckoo slots. The sender
 // programs each key under each simple-hash choice using RR22 bOPPRF.
-Predicate membership(Blocks& keys, Blocks& queries, u64 threads) {
+Predicate membership(Link& link, Blocks& keys, Blocks& queries, u64 threads) {
     Predicate output;
     output.mapping.resize(queries.size());
-    output.bytes = communicate(
+    output.bytes = communicate(link,
         [&](Socket& c) {
             oc::PRNG rng(oc::sysRandomSeed());
             auto seed = rng.get<block>();
@@ -138,9 +172,9 @@ Predicate membership(Blocks& keys, Blocks& queries, u64 threads) {
 
 // RsCpsi without payloads implements bssPMT. Matching Boolean shares select
 // the same random OT block exactly when the original membership bit is zero.
-Predicate absence(Blocks& keys, Blocks& queries, u64 threads) {
+Predicate absence(Link& link, Blocks& keys, Blocks& queries, u64 threads) {
     Predicate output;
-    output.bytes = communicate(
+    output.bytes = communicate(link,
         [&](Socket& c) {
             oc::PRNG rng(oc::sysRandomSeed());
             volePSI::RsCpsiReceiver primitive;
@@ -185,7 +219,8 @@ Blocks input(u64 party, u64 parties, u64 n) {
 
 int main(int argc, char** argv) {
     try {
-        if (argc != 5) throw std::invalid_argument("usage: align-native parties exponent query threads");
+        if (argc != 5 && argc != 7)
+            throw std::invalid_argument("usage: align-native parties exponent query threads [tcp base-port]");
         u64 parties = std::stoull(argv[1]), exponent = std::stoull(argv[2]);
         std::string_view query(argv[3]);
         u64 threads = std::stoull(argv[4]);
@@ -194,6 +229,15 @@ int main(int argc, char** argv) {
             throw std::invalid_argument("invalid case configuration");
         u64 n = u64(1) << exponent;
         bool difference = query == "difference";
+        const bool tcp = argc == 7;
+        u64 nextPort = 0;
+        if (tcp) {
+            if (std::string_view(argv[5]) != "tcp") throw std::invalid_argument("unknown transport");
+            nextPort = std::stoull(argv[6]);
+            if (nextPort < 1024 || nextPort > 65535 - 2 * parties)
+                throw std::invalid_argument("invalid base port");
+        }
+
         auto x1 = input(0, parties, n), x2 = input(1, parties, n);
         auto xm = input(parties - 1, parties, n);
         std::vector<Blocks> helpers;
@@ -203,6 +247,14 @@ int main(int argc, char** argv) {
         Blocks labels(n), pivotEncoding;
         std::vector<block> helperSeeds(parties - 3);
 
+        // Keep one full-duplex connection per pair across all measured phases.
+        const auto setupStart = Clock::now();
+        std::vector<Link> leaderLinks, pivotLinks;
+        for (u64 i = 1; i < parties; ++i) leaderLinks.push_back(open_link(tcp, nextPort++));
+        for (u64 i = 0; i < parties - 3; ++i) pivotLinks.push_back(open_link(tcp, nextPort++));
+        const auto connections = tcp ? leaderLinks.size() + pivotLinks.size() : 0;
+        const auto connectWall = tcp ? std::chrono::duration<double>(Clock::now() - setupStart).count() : 0.0;
+
         auto offline = timed([&] {
             store.init(n, std::min(n, baxosBinSize), 3, ssp, volePSI::PaxosParam::GF128,
                        leader.get<block>());
@@ -211,15 +263,16 @@ int main(int argc, char** argv) {
             store.solve<block>(x1, labels, mask, &leader, threads);
             Blocks expanded(mask.size());
             u64 bytes = 0;
-            for (auto& seed : helperSeeds) {
+            for (u64 i = 0; i < helperSeeds.size(); ++i) {
+                auto& seed = helperSeeds[i];
                 auto outgoing = leader.get<block>();
                 oc::PRNG expander(outgoing);
                 expander.get(expanded.data(), expanded.size());
                 for (u64 j = 0; j < mask.size(); ++j) mask[j] ^= expanded[j];
-                bytes += wire(outgoing, seed);
+                bytes += wire(leaderLinks[i + 1], outgoing, seed);
             }
             pivotEncoding.resize(store.size());
-            return bytes + wire(mask, pivotEncoding);
+            return bytes + wire(leaderLinks.front(), mask, pivotEncoding);
         });
 
         Blocks alignedLabels(n);
@@ -237,7 +290,7 @@ int main(int argc, char** argv) {
                 expander.get(encoding.data(), encoding.size());
                 store.decode<block>(xi, decoded, encoding, threads);
                 store.solve<block>(xi, decoded, refreshed, &randomness, threads);
-                bytes += wire(refreshed, received);
+                bytes += wire(pivotLinks[i], refreshed, received, true);
                 for (u64 j = 0; j < aggregate.size(); ++j) aggregate[j] ^= received[j];
             }
             store.decode<block>(x2, alignedLabels, aggregate, threads);
@@ -245,15 +298,17 @@ int main(int argc, char** argv) {
         });
 
         Predicate label, last;
-        auto labelCost = timed([&] { label = membership(alignedLabels, labels, threads); return label.bytes; });
+        auto labelCost = timed([&] { label = membership(leaderLinks.front(), alignedLabels, labels, threads); return label.bytes; });
         auto lastCost = timed([&] {
-            last = difference ? absence(xm, x1, threads) : membership(xm, x1, threads);
+            last = difference ? absence(leaderLinks.back(), xm, x1, threads)
+                              : membership(leaderLinks.back(), xm, x1, threads);
             return last.bytes;
         });
         u64 matches = 0;
         auto reconstruction = timed([&] {
             Blocks labelRemote(label.sender.size()), lastRemote(last.sender.size());
-            u64 bytes = wire(label.sender, labelRemote) + wire(last.sender, lastRemote);
+            u64 bytes = wire(leaderLinks.front(), label.sender, labelRemote, true)
+                      + wire(leaderLinks.back(), last.sender, lastRemote, true);
             for (u64 i = 0; i < n; ++i) {
                 auto j = label.mapping[i], k = last.mapping[i];
                 auto combined = label.receiver[j] ^ labelRemote[j] ^ last.receiver[k] ^ lastRemote[k];
@@ -268,6 +323,9 @@ int main(int argc, char** argv) {
         std::cout << std::setprecision(10) << "{\"backend\":\"rr22-softspoken\",\"parties\":"
                   << parties << ",\"exponent\":" << exponent << ",\"query\":\"" << query
                   << "\",\"threads\":" << threads << ",\"verified\":true,\"matches\":" << matches
+                  << ",\"transport\":\"" << (tcp ? "tcp-loopback" : "coproto-in-process") << "\""
+                  << ",\"connection_count\":" << connections
+                  << ",\"connection_wall_seconds\":" << connectWall
                   << ",\"phases\":{\"offline\":";
         offline.print();
         std::cout << ",\"okvs_aggregation\":"; aggregation.print();
